@@ -32,6 +32,21 @@
           <circle r="92" stroke-width="2" stroke-dasharray="2 8"/>
         </g>
       </symbol>
+      <!-- Siluet Rumah Bolon (rumah adat Batak Toba) -->
+      <symbol id="rumah-bolon" viewBox="0 0 200 130">
+        <path d="M4 8 Q100 58 196 8 L172 66 L28 66 Z" fill="currentColor"/>
+        <path d="M62 66 L100 30 L138 66 Z" style="fill:var(--rb-accent,#e46f6a)"/>
+        <path d="M76 66 L100 44 L124 66 Z" style="fill:var(--rb-accent-2,#fff6f2)"/>
+        <circle cx="100" cy="56" r="4" style="fill:var(--rb-accent,#e46f6a)"/>
+        <path d="M36 66 H164 L154 96 H46 Z" fill="currentColor"/>
+        <path d="M44 72 H156" style="stroke:var(--rb-accent-2,#fff6f2)" stroke-width="2.5" stroke-dasharray="6 5"/>
+        <path d="M48 82 L56 74 L64 82 L72 74 L80 82 L88 74 L96 82 L104 74 L112 82 L120 74 L128 82 L136 74 L144 82 L152 74" style="fill:none;stroke:var(--rb-accent,#e46f6a)" stroke-width="2.5"/>
+        <g fill="currentColor"><rect x="52" y="96" width="7" height="30" rx="2"/><rect x="82" y="96" width="7" height="30" rx="2"/><rect x="111" y="96" width="7" height="30" rx="2"/><rect x="141" y="96" width="7" height="30" rx="2"/></g>
+        <path d="M92 96 L86 126 M108 96 L114 126 M89 106 H111 M87.5 116 H112.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.8-1.2 2.3-2.4 4.4-2.4 3.7 0 5.8 3.9 4.2 7.3C19.5 16.4 12 21 12 21Z"/></symbol>
+      <symbol id="ic-ulos" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="12" y="6" width="40" height="40" rx="4"/><path d="M22 6v40M32 6v40M42 6v40" stroke-dasharray="3 4"/><path d="M16 46v10M22 46v12M28 46v10M34 46v12M40 46v10M46 46v12"/></g></symbol>
+      <symbol id="ic-ipon" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M6 44 L14 30 L22 44 L30 30 L38 44 L46 30 L54 44 L58 37"/><path d="M6 22 H58 M6 52 H58"/><circle cx="14" cy="40" r="1.5" fill="currentColor"/><circle cx="30" cy="40" r="1.5" fill="currentColor"/><circle cx="46" cy="40" r="1.5" fill="currentColor"/></g></symbol>
       <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
     </defs>
   </svg>
@@ -41,6 +56,7 @@
     <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <nav id="menu">
       <a href="#tentang">Tentang</a>
+      <a href="#adat">Adat Batak</a>
       <a href="#tema">Tema</a>
       <a href="#moodboard">Moodboard</a>
       <a href="#cara-kerja">Cara Kerja</a>
@@ -66,21 +82,24 @@
         <span class="line">Dekor yang</span>
         <span class="line"><em>bercerita</em></span>
       </h1>
-      <p class="hero-tag">tentang adat &amp; cinta kalian</p>
-      <p class="lead">Dari ulos hingga untaian bunga, kami menata setiap sudut hari bahagiamu dengan hangat dan penuh makna.</p>
+      <p class="hero-tag">tentang adat &amp; cinta kalian <svg class="heart-ic" aria-hidden="true"><use href="#heart"/></svg></p>
+      <p class="lead">Dari ulos, gorga, hingga untaian bunga, kami menata pesta unjuk maupun pesta modern kalian dengan manis dan penuh makna.</p>
       <div class="hero-actions">
         <a href="#kontak" class="btn">Konsultasi Gratis</a>
-        <a href="#moodboard" class="btn btn-line">Lihat Inspirasi</a>
+        <a href="#adat" class="btn btn-line">Sentuhan Adat Batak</a>
       </div>
     </div>
-    <a href="#tentang" class="scroll-cue" aria-label="Gulir ke bawah"><span></span></a>
+    <svg class="hero-house" aria-hidden="true"><use href="#rumah-bolon"/></svg>
+    <span class="float-heart h1" aria-hidden="true"><svg><use href="#heart"/></svg></span>
+    <span class="float-heart h2" aria-hidden="true"><svg><use href="#heart"/></svg></span>
+    <span class="float-heart h3" aria-hidden="true"><svg><use href="#heart"/></svg></span>
   </section>
 
   <!-- MARQUEE -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>Adat Batak</span><i></i><span>Pelaminan</span><i></i><span>Ulos &amp; Gorga</span><i></i><span>Rustic</span><i></i><span>Garden Party</span><i></i><span>Modern Minimalis</span><i></i><span>Horas!</span><i></i>
-      <span>Adat Batak</span><i></i><span>Pelaminan</span><i></i><span>Ulos &amp; Gorga</span><i></i><span>Rustic</span><i></i><span>Garden Party</span><i></i><span>Modern Minimalis</span><i></i><span>Horas!</span><i></i>
+      <span>Horas!</span><i></i><span>Pesta Unjuk</span><i></i><span>Ulos &amp; Gorga</span><i></i><span>Mangulosi</span><i></i><span>Pelaminan Adat</span><i></i><span>Rumah Bolon</span><i></i><span>Garden Party</span><i></i><span>Mauliate!</span><i></i>
+      <span>Horas!</span><i></i><span>Pesta Unjuk</span><i></i><span>Ulos &amp; Gorga</span><i></i><span>Mangulosi</span><i></i><span>Pelaminan Adat</span><i></i><span>Rumah Bolon</span><i></i><span>Garden Party</span><i></i><span>Mauliate!</span><i></i>
     </div>
   </div>
 
@@ -98,6 +117,38 @@
       <h2>Merah keberanian, <em>putih ketulusan,</em> hitam keteguhan.</h2>
       <p>Tiga warna gorga Batak menjadi napas setiap rancangan kami. Kami memadukan makna adat dengan sentuhan dekor masa kini, sehingga pesta kalian terasa sakral, hangat, dan tetap memukau.</p>
       <div class="triwarna"><span class="r">Narara</span><span class="w">Nabontar</span><span class="b">Nabirong</span></div>
+    </div>
+  </section>
+
+  <!-- SENTUHAN ADAT BATAK -->
+  <section id="adat" class="section adat">
+    <div class="ulos-strip" aria-hidden="true"></div>
+    <div class="section-head reveal">
+      <p class="eyebrow center">Sentuhan Adat Batak</p>
+      <h2>Adat yang sakral, <em>dibalut manis</em></h2>
+      <p class="sub">Elemen khas Batak yang bisa kami hadirkan, utuh maupun dipadukan dengan tema modern pilihan kalian.</p>
+    </div>
+    <div class="adat-grid">
+      <article class="adat-card reveal">
+        <div class="adat-ic"><svg><use href="#gorga"/></svg></div>
+        <h3>Pelaminan Bergorga</h3>
+        <p>Ukiran gorga merah, putih, hitam sebagai latar pelaminan, dilembutkan dengan bunga segar.</p>
+      </article>
+      <article class="adat-card reveal">
+        <div class="adat-ic"><svg><use href="#ic-ulos"/></svg></div>
+        <h3>Sudut Mangulosi</h3>
+        <p>Ruang khusus yang hangat untuk prosesi mangulosi, lengkap dengan aksen ulos.</p>
+      </article>
+      <article class="adat-card reveal">
+        <div class="adat-ic house"><svg><use href="#rumah-bolon"/></svg></div>
+        <h3>Gerbang Rumah Bolon</h3>
+        <p>Gerbang masuk bersiluet atap Rumah Bolon yang melengkung, ikonik dan fotogenik.</p>
+      </article>
+      <article class="adat-card reveal">
+        <div class="adat-ic"><svg><use href="#ic-ipon"/></svg></div>
+        <h3>Aksen Ipon-ipon</h3>
+        <p>Motif segitiga khas pada taplak, runner meja, dan papan nama tamu.</p>
+      </article>
     </div>
   </section>
 
@@ -158,6 +209,7 @@
     <div class="contact-inner">
       <div class="contact-text reveal">
         <svg class="contact-gorga" aria-hidden="true"><use href="#gorga"/></svg>
+        <p class="eyebrow">Horas, calon pengantin!</p>
         <h2>Siap merancang <em>hari bahagiamu?</em></h2>
         <p>Isi sebentar, pesanmu langsung tersusun rapi di WhatsApp. Konsultasi pertama gratis, tanpa kewajiban apa pun.</p>
         <ul class="assure">
@@ -208,8 +260,13 @@
   </section>
   </main>
 
-  <footer class="footer wavy">
-    <a href="#" class="brand"><svg class="brand-mark" aria-hidden="true"><use href="#gorga"/></svg><span class="brand-name">Kak Yana</span></a>
+  <footer class="footer">
+    <div class="ulos-strip" aria-hidden="true"></div>
+    <svg class="footer-house" aria-hidden="true"><use href="#rumah-bolon"/></svg>
+    <div class="footer-brand">
+      <a href="#" class="brand"><svg class="brand-mark" aria-hidden="true"><use href="#gorga"/></svg><span class="brand-name">Kak Yana</span></a>
+      <p class="mauliate">Mauliate! <svg class="heart-ic" aria-hidden="true"><use href="#heart"/></svg></p>
+    </div>
     <div class="footer-links">
       <a href="#">Instagram</a>
       <a href="#" class="js-wa">WhatsApp</a>
