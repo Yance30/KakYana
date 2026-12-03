@@ -4,16 +4,35 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kak Yana Wedding Decor</title>
-  <meta name="description" content="Dekorasi pernikahan dan moodboard tema untuk hari bahagiamu.">
+  <meta name="description" content="Dekorasi pernikahan adat Batak dan modern, dirancang dari satu moodboard.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="nav">
-    <a href="#" class="brand">Kak Yana <span>Wedding Decor</span></a>
+  <!-- Ornamen gorga (dipakai ulang lewat <use>) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="gorga" viewBox="-100 -100 200 200">
+        <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+          <g id="kuadran">
+            <path d="M0 -8 C 0 -40 30 -62 58 -52 C 80 -44 82 -16 64 -8 C 50 -2 38 -14 46 -26 C 52 -34 62 -30 60 -22"/>
+            <path d="M8 0 C 40 0 62 30 52 58 C 44 80 16 82 8 64 C 2 50 14 38 26 46 C 34 52 30 62 22 60"/>
+            <path d="M20 -20 L 34 -34 M20 20 L 34 34" stroke-width="2"/>
+          </g>
+          <use href="#kuadran" transform="scale(-1 1)"/>
+          <circle r="12"/>
+          <path d="M0 -12 L 12 0 L 0 12 L -12 0 Z" fill="currentColor" stroke="none"/>
+          <circle r="92" stroke-width="2" stroke-dasharray="2 8"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="nav" id="nav">
+    <a href="#" class="brand"><svg class="brand-mark"><use href="#gorga"/></svg>Kak Yana<span>Wedding Decor</span></a>
     <nav>
       <a href="#tema">Tema</a>
       <a href="#moodboard">Moodboard</a>
@@ -22,72 +41,160 @@
     </nav>
   </header>
 
+  <!-- HERO -->
   <section class="hero">
-    <div class="hero-text">
-      <p class="eyebrow">Dekorasi Pernikahan</p>
-      <h1>Wujudkan dekor impian<br><em>dari satu moodboard</em></h1>
-      <p class="lead">Pilih tema, kumpulkan inspirasi, dan biarkan kami menata setiap detail hari bahagiamu, dari pesta modern hingga adat.</p>
+    <div class="hero-slides" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1687102626433-e0fa82d35ddf?w=1800&q=75&fm=jpg" alt="">
+      <img src="https://images.unsplash.com/photo-1786125493218-f9933f67a0f1?w=1800&q=75&fm=jpg" alt="">
+      <img src="https://images.unsplash.com/photo-1779308936221-89739e035a53?w=1800&q=75&fm=jpg" alt="">
+    </div>
+    <div class="hero-shade"></div>
+    <svg class="hero-gorga left"><use href="#gorga"/></svg>
+    <svg class="hero-gorga right"><use href="#gorga"/></svg>
+
+    <div class="hero-content">
+      <p class="horas">Horas!</p>
+      <h1>
+        <span class="line">Dekor yang</span>
+        <span class="line"><em>bercerita</em></span>
+        <span class="line small">tentang adat &amp; cinta kalian</span>
+      </h1>
+      <p class="lead">Dari ulos hingga untaian bunga, kami merancang setiap sudut hari bahagiamu dari satu moodboard.</p>
       <div class="hero-actions">
-        <a href="#moodboard" class="btn">Lihat Moodboard</a>
-        <a href="#kontak" class="btn btn-ghost">Konsultasi Gratis</a>
+        <a href="#moodboard" class="btn">Jelajahi Moodboard</a>
+        <a href="#kontak" class="btn btn-line">Konsultasi Gratis</a>
       </div>
     </div>
-    <div class="hero-visual">
-      <img class="tall" src="https://images.unsplash.com/photo-1687102626433-e0fa82d35ddf?w=900&q=75&fm=jpg" alt="Lorong upacara dengan kain merah dan karpet merah">
-      <img src="https://images.unsplash.com/photo-1780303864944-737d88c789f4?w=700&q=75&fm=jpg" alt="Pelaminan dengan rangkaian bunga">
-      <img src="https://images.unsplash.com/photo-1763553113391-a659bee36e06?w=700&q=75&fm=jpg" alt="Ruang resepsi dengan meja tamu dan bunga">
+    <a href="#marquee" class="scroll-cue" aria-label="Gulir ke bawah"><span></span></a>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" id="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Adat Batak</span><i></i><span>Pelaminan</span><i></i><span>Ulos &amp; Gorga</span><i></i><span>Rustic</span><i></i><span>Garden Party</span><i></i><span>Modern Minimalis</span><i></i><span>Horas!</span><i></i>
+      <span>Adat Batak</span><i></i><span>Pelaminan</span><i></i><span>Ulos &amp; Gorga</span><i></i><span>Rustic</span><i></i><span>Garden Party</span><i></i><span>Modern Minimalis</span><i></i><span>Horas!</span><i></i>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <section class="intro section">
+    <div class="intro-img reveal">
+      <img src="https://images.unsplash.com/photo-1786125493218-f9933f67a0f1?w=1000&q=75&fm=jpg" alt="Pelaminan putih dengan bunga merah">
+      <div class="intro-frame"></div>
+    </div>
+    <div class="intro-text reveal">
+      <p class="eyebrow">Tentang Kami</p>
+      <h2>Merah keberanian, <em>putih ketulusan,</em> hitam keteguhan.</h2>
+      <p>Tiga warna gorga Batak menjadi napas setiap rancangan kami. Kami memadukan makna adat dengan sentuhan dekor masa kini, sehingga pesta kalian terasa sakral sekaligus memukau.</p>
+      <div class="triwarna"><span class="r">Narara</span><span class="w">Nabontar</span><span class="b">Nabirong</span></div>
     </div>
   </section>
 
-  <section id="tema" class="section">
-    <p class="eyebrow center">Pilihan Tema</p>
-    <h2>Temukan gaya yang paling <em>kamu banget</em></h2>
+  <!-- TEMA -->
+  <section id="tema" class="section themes-section">
+    <div class="section-head reveal">
+      <p class="eyebrow center">Pilihan Tema</p>
+      <h2>Temukan gaya yang paling <em>kamu banget</em></h2>
+    </div>
     <div class="themes">
-      <a class="theme" href="#"><img src="https://images.unsplash.com/photo-1786125493218-f9933f67a0f1?w=600&q=75&fm=jpg" alt="Pelaminan merah putih"><h3>Adat Batak</h3><p>Merah, hitam, putih, dan sentuhan ulos.</p></a>
-      <a class="theme" href="#"><img src="https://images.unsplash.com/photo-1768594407490-3a7aeb0ec8cc?w=600&q=75&fm=jpg" alt="Dekor resepsi bergaya rustic"><h3>Rustic</h3><p>Kayu, bunga kering, nuansa hangat.</p></a>
-      <a class="theme" href="#"><img src="https://images.unsplash.com/photo-1783314860827-c64547042e15?w=600&q=75&fm=jpg" alt="Meja tamu bergaya modern"><h3>Modern Minimalis</h3><p>Bersih, elegan, sedikit tapi bermakna.</p></a>
-      <a class="theme" href="#"><img src="https://images.unsplash.com/photo-1772127822531-6a279b5aa968?w=600&q=75&fm=jpg" alt="Upacara di taman terbuka"><h3>Garden</h3><p>Hijau segar, bunga, dan cahaya alami.</p></a>
+      <a class="theme reveal" href="#"><img src="https://images.unsplash.com/photo-1687102626433-e0fa82d35ddf?w=700&q=75&fm=jpg" alt="Dekor kain merah"><div class="theme-info"><span class="num">01</span><h3>Adat Batak</h3><p>Merah, hitam, putih, dan sentuhan ulos.</p></div></a>
+      <a class="theme reveal" href="#"><img src="https://images.unsplash.com/photo-1768594407490-3a7aeb0ec8cc?w=700&q=75&fm=jpg" alt="Dekor rustic"><div class="theme-info"><span class="num">02</span><h3>Rustic</h3><p>Kayu, bunga kering, nuansa hangat.</p></div></a>
+      <a class="theme reveal" href="#"><img src="https://images.unsplash.com/photo-1783314860827-c64547042e15?w=700&q=75&fm=jpg" alt="Dekor modern"><div class="theme-info"><span class="num">03</span><h3>Modern Minimalis</h3><p>Bersih, elegan, sedikit tapi bermakna.</p></div></a>
+      <a class="theme reveal" href="#"><img src="https://images.unsplash.com/photo-1772127822531-6a279b5aa968?w=700&q=75&fm=jpg" alt="Dekor taman"><div class="theme-info"><span class="num">04</span><h3>Garden</h3><p>Hijau segar, bunga, dan cahaya alami.</p></div></a>
     </div>
   </section>
 
+  <!-- MOODBOARD -->
   <section id="moodboard" class="section section-dark">
-    <p class="eyebrow center">Cuplikan Moodboard</p>
-    <h2>Inspirasi yang tersusun rapi</h2>
-    <div class="masonry">
-      <img class="h3" src="https://images.unsplash.com/photo-1779308936221-89739e035a53?w=600&q=75&fm=jpg" alt="Lorong bunga menuju pelaminan">
-      <img class="h2" src="https://images.unsplash.com/photo-1676734629381-ecad774073b7?w=600&q=75&fm=jpg" alt="Meja makan dengan bunga putih">
-      <img class="h2" src="https://images.unsplash.com/photo-1747041807605-87a31a4b41e0?w=600&q=75&fm=jpg" alt="Gerbang bunga di panggung">
-      <img class="h3" src="https://images.unsplash.com/photo-1781268520671-6b59d4c6d83b?w=600&q=75&fm=jpg" alt="Dekor kain dan bunga putih">
-      <img class="h2" src="https://images.unsplash.com/photo-1716486149462-f88d81ade29e?w=600&q=75&fm=jpg" alt="Dekor bunga putih dengan lampu gantung">
-      <img class="h2" src="https://images.unsplash.com/photo-1769812344096-8993973bd233?w=600&q=75&fm=jpg" alt="Meja berhias bunga">
-      <img class="h3" src="https://images.unsplash.com/photo-1785672951683-dba4e3867b8a?w=600&q=75&fm=jpg" alt="Rangkaian bunga di meja tamu">
-      <img class="h2" src="https://images.unsplash.com/photo-1712068534065-f56c36e21759?w=600&q=75&fm=jpg" alt="Dekor pernikahan di taman">
+    <svg class="bg-gorga"><use href="#gorga"/></svg>
+    <div class="section-head reveal">
+      <p class="eyebrow center">Cuplikan Moodboard</p>
+      <h2>Inspirasi yang <em>tersusun rapi</em></h2>
+      <p class="sub">Klik foto untuk melihat lebih dekat.</p>
     </div>
-    <div class="center-btn"><a href="#" class="btn">Buka Moodboard Lengkap</a></div>
+    <div class="mood-grid">
+      <figure class="m1 reveal"><img src="https://images.unsplash.com/photo-1779308936221-89739e035a53?w=1000&q=75&fm=jpg" alt="Lorong bunga menuju pelaminan"><figcaption>Lorong Bunga</figcaption></figure>
+      <figure class="m2 reveal"><img src="https://images.unsplash.com/photo-1747041807605-87a31a4b41e0?w=700&q=75&fm=jpg" alt="Gerbang bunga di panggung"><figcaption>Gerbang Pelaminan</figcaption></figure>
+      <figure class="m3 reveal"><img src="https://images.unsplash.com/photo-1785672951683-dba4e3867b8a?w=700&q=75&fm=jpg" alt="Rangkaian bunga meja"><figcaption>Bunga Meja</figcaption></figure>
+      <figure class="m4 reveal"><img src="https://images.unsplash.com/photo-1781268520671-6b59d4c6d83b?w=700&q=75&fm=jpg" alt="Kain dan bunga putih"><figcaption>Detail Kain</figcaption></figure>
+      <figure class="m5 reveal"><img src="https://images.unsplash.com/photo-1716486149462-f88d81ade29e?w=1000&q=75&fm=jpg" alt="Bunga putih dan lampu gantung"><figcaption>Lighting</figcaption></figure>
+      <figure class="m6 reveal"><img src="https://images.unsplash.com/photo-1676734629381-ecad774073b7?w=700&q=75&fm=jpg" alt="Meja makan formal"><figcaption>Meja Tamu</figcaption></figure>
+      <figure class="m7 reveal"><img src="https://images.unsplash.com/photo-1712068534065-f56c36e21759?w=700&q=75&fm=jpg" alt="Dekor taman"><figcaption>Taman</figcaption></figure>
+    </div>
+    <div class="center-btn reveal"><a href="#" class="btn">Buka Moodboard Lengkap</a></div>
   </section>
 
+  <!-- CARA KERJA -->
   <section id="cara-kerja" class="section">
-    <p class="eyebrow center">Cara Kerja</p>
-    <h2>Tiga langkah menuju hari H</h2>
+    <div class="section-head reveal">
+      <p class="eyebrow center">Cara Kerja</p>
+      <h2>Tiga langkah menuju <em>hari H</em></h2>
+    </div>
     <div class="steps">
-      <div class="step"><span>01</span><h3>Pilih Tema</h3><p>Jelajahi tema dekor dan temukan yang paling cocok dengan cerita kalian.</p></div>
-      <div class="step"><span>02</span><h3>Susun Moodboard</h3><p>Kumpulkan inspirasi warna, bunga, dan detail dalam satu papan.</p></div>
-      <div class="step"><span>03</span><h3>Konsultasi</h3><p>Diskusikan moodboard bersama kami, lalu kami wujudkan di hari H.</p></div>
+      <div class="step reveal"><span class="step-num">I</span><h3>Pilih Tema</h3><p>Jelajahi tema dekor dan temukan yang paling cocok dengan cerita kalian.</p></div>
+      <div class="step reveal"><span class="step-num">II</span><h3>Susun Moodboard</h3><p>Kumpulkan inspirasi warna, bunga, dan detail dalam satu papan.</p></div>
+      <div class="step reveal"><span class="step-num">III</span><h3>Konsultasi</h3><p>Diskusikan moodboard bersama kami, lalu kami wujudkan di hari H.</p></div>
     </div>
   </section>
 
-  <div class="gorga-band" aria-hidden="true"></div>
+  <!-- CTA / FOOTER -->
   <footer id="kontak" class="footer">
-    <h2>Siap merancang hari bahagiamu?</h2>
-    <p>Ceritakan konsep impianmu, konsultasi pertama gratis.</p>
-    <a href="#" class="btn">Chat via WhatsApp</a>
-    <div class="footer-links">
-      <a href="#">Instagram</a>
-      <a href="#">WhatsApp</a>
-      <a href="#">Email</a>
+    <div class="footer-bg"></div>
+    <div class="footer-inner reveal">
+      <svg class="footer-gorga"><use href="#gorga"/></svg>
+      <h2>Siap merancang <em>hari bahagiamu?</em></h2>
+      <p>Ceritakan konsep impianmu, konsultasi pertama gratis.</p>
+      <a href="#" class="btn">Chat via WhatsApp</a>
+      <div class="footer-links">
+        <a href="#">Instagram</a>
+        <a href="#">WhatsApp</a>
+        <a href="#">Email</a>
+      </div>
+      <p class="copy">&copy; 2026 Kak Yana Wedding Decor &middot; Foto: Unsplash</p>
     </div>
-    <p class="copy">&copy; 2026 Kak Yana Wedding Decor &middot; Foto: Unsplash</p>
   </footer>
 
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" aria-label="Tutup">&times;</button>
+    <img alt="">
+    <p class="lb-caption"></p>
+  </div>
+
+  <script>
+    // Menu berubah solid saat digulir
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Animasi muncul saat digulir
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = (i % 4) * 90 + 'ms';
+      io.observe(el);
+    });
+
+    // Lightbox moodboard
+    const lb = document.getElementById('lightbox');
+    const lbImg = lb.querySelector('img');
+    const lbCap = lb.querySelector('.lb-caption');
+    document.querySelectorAll('.mood-grid figure').forEach((fig) => {
+      fig.addEventListener('click', () => {
+        const img = fig.querySelector('img');
+        lbImg.src = img.src.replace(/w=\d+/, 'w=1600');
+        lbImg.alt = img.alt;
+        lbCap.textContent = fig.querySelector('figcaption').textContent;
+        lb.classList.add('open');
+      });
+    });
+    const closeLb = () => lb.classList.remove('open');
+    lb.addEventListener('click', (e) => { if (e.target !== lbImg) closeLb(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+  </script>
 </body>
 </html>
