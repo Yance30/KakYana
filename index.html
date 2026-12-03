@@ -5,12 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kak Yana Wedding Decor</title>
   <meta name="description" content="Dekorasi pernikahan adat Batak dan modern, dirancang dari satu moodboard.">
+  <meta name="theme-color" content="#2b1d18">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+
+  <a href="#main" class="skip">Langsung ke konten</a>
 
   <!-- Ornamen gorga (dipakai ulang lewat <use>) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -28,12 +32,15 @@
           <circle r="92" stroke-width="2" stroke-dasharray="2 8"/>
         </g>
       </symbol>
+      <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
     </defs>
   </svg>
 
   <header class="nav" id="nav">
-    <a href="#" class="brand"><svg class="brand-mark"><use href="#gorga"/></svg>Kak Yana<span>Wedding Decor</span></a>
-    <nav>
+    <a href="#" class="brand" aria-label="Kak Yana Wedding Decor, ke atas"><svg class="brand-mark" aria-hidden="true"><use href="#gorga"/></svg><span class="brand-name">Kak Yana</span><span class="brand-sub">Wedding Decor</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav id="menu">
+      <a href="#tentang">Tentang</a>
       <a href="#tema">Tema</a>
       <a href="#moodboard">Moodboard</a>
       <a href="#cara-kerja">Cara Kerja</a>
@@ -41,51 +48,52 @@
     </nav>
   </header>
 
+  <main id="main">
   <!-- HERO -->
   <section class="hero">
     <div class="hero-slides" aria-hidden="true">
-      <img src="https://images.unsplash.com/photo-1687102626433-e0fa82d35ddf?w=1800&q=75&fm=jpg" alt="">
-      <img src="https://images.unsplash.com/photo-1786125493218-f9933f67a0f1?w=1800&q=75&fm=jpg" alt="">
-      <img src="https://images.unsplash.com/photo-1779308936221-89739e035a53?w=1800&q=75&fm=jpg" alt="">
+      <img src="https://images.unsplash.com/photo-1687102626433-e0fa82d35ddf?w=1800&q=75&fm=jpg" alt="" fetchpriority="high">
+      <img src="https://images.unsplash.com/photo-1786125493218-f9933f67a0f1?w=1800&q=75&fm=jpg" alt="" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1779308936221-89739e035a53?w=1800&q=75&fm=jpg" alt="" loading="lazy">
     </div>
     <div class="hero-shade"></div>
-    <svg class="hero-gorga left"><use href="#gorga"/></svg>
-    <svg class="hero-gorga right"><use href="#gorga"/></svg>
+    <svg class="hero-gorga left" aria-hidden="true"><use href="#gorga"/></svg>
+    <svg class="hero-gorga right" aria-hidden="true"><use href="#gorga"/></svg>
 
     <div class="hero-content">
       <p class="horas">Horas!</p>
       <h1>
         <span class="line">Dekor yang</span>
         <span class="line"><em>bercerita</em></span>
-        <span class="line small">tentang adat &amp; cinta kalian</span>
       </h1>
-      <p class="lead">Dari ulos hingga untaian bunga, kami merancang setiap sudut hari bahagiamu dari satu moodboard.</p>
+      <p class="hero-tag">tentang adat &amp; cinta kalian</p>
+      <p class="lead">Dari ulos hingga untaian bunga, kami menata setiap sudut hari bahagiamu dengan hangat dan penuh makna.</p>
       <div class="hero-actions">
-        <a href="#moodboard" class="btn">Jelajahi Moodboard</a>
-        <a href="#kontak" class="btn btn-line">Konsultasi Gratis</a>
+        <a href="#kontak" class="btn">Konsultasi Gratis</a>
+        <a href="#moodboard" class="btn btn-line">Lihat Inspirasi</a>
       </div>
     </div>
-    <a href="#marquee" class="scroll-cue" aria-label="Gulir ke bawah"><span></span></a>
+    <a href="#tentang" class="scroll-cue" aria-label="Gulir ke bawah"><span></span></a>
   </section>
 
   <!-- MARQUEE -->
-  <div class="marquee" id="marquee" aria-hidden="true">
+  <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
       <span>Adat Batak</span><i></i><span>Pelaminan</span><i></i><span>Ulos &amp; Gorga</span><i></i><span>Rustic</span><i></i><span>Garden Party</span><i></i><span>Modern Minimalis</span><i></i><span>Horas!</span><i></i>
       <span>Adat Batak</span><i></i><span>Pelaminan</span><i></i><span>Ulos &amp; Gorga</span><i></i><span>Rustic</span><i></i><span>Garden Party</span><i></i><span>Modern Minimalis</span><i></i><span>Horas!</span><i></i>
     </div>
   </div>
 
-  <!-- INTRO -->
-  <section class="intro section">
+  <!-- TENTANG -->
+  <section id="tentang" class="intro section">
     <div class="intro-img reveal">
-      <img src="https://images.unsplash.com/photo-1786125493218-f9933f67a0f1?w=1000&q=75&fm=jpg" alt="Pelaminan putih dengan bunga merah">
-      <div class="intro-frame"></div>
+      <img src="https://images.unsplash.com/photo-1786125493218-f9933f67a0f1?w=1000&q=75&fm=jpg" alt="Pelaminan putih dengan rangkaian bunga merah" loading="lazy">
+      <div class="intro-frame" aria-hidden="true"></div>
     </div>
     <div class="intro-text reveal">
       <p class="eyebrow">Tentang Kami</p>
       <h2>Merah keberanian, <em>putih ketulusan,</em> hitam keteguhan.</h2>
-      <p>Tiga warna gorga Batak menjadi napas setiap rancangan kami. Kami memadukan makna adat dengan sentuhan dekor masa kini, sehingga pesta kalian terasa sakral sekaligus memukau.</p>
+      <p>Tiga warna gorga Batak menjadi napas setiap rancangan kami. Kami memadukan makna adat dengan sentuhan dekor masa kini, sehingga pesta kalian terasa sakral, hangat, dan tetap memukau.</p>
       <div class="triwarna"><span class="r">Narara</span><span class="w">Nabontar</span><span class="b">Nabirong</span></div>
     </div>
   </section>
@@ -95,33 +103,33 @@
     <div class="section-head reveal">
       <p class="eyebrow center">Pilihan Tema</p>
       <h2>Temukan gaya yang paling <em>kamu banget</em></h2>
+      <p class="sub">Pilih satu tema, nanti kami bantu sesuaikan dengan cerita dan budget kalian.</p>
     </div>
     <div class="themes">
-      <a class="theme reveal" href="#"><img src="https://images.unsplash.com/photo-1687102626433-e0fa82d35ddf?w=700&q=75&fm=jpg" alt="Dekor kain merah"><div class="theme-info"><span class="num">01</span><h3>Adat Batak</h3><p>Merah, hitam, putih, dan sentuhan ulos.</p></div></a>
-      <a class="theme reveal" href="#"><img src="https://images.unsplash.com/photo-1768594407490-3a7aeb0ec8cc?w=700&q=75&fm=jpg" alt="Dekor rustic"><div class="theme-info"><span class="num">02</span><h3>Rustic</h3><p>Kayu, bunga kering, nuansa hangat.</p></div></a>
-      <a class="theme reveal" href="#"><img src="https://images.unsplash.com/photo-1783314860827-c64547042e15?w=700&q=75&fm=jpg" alt="Dekor modern"><div class="theme-info"><span class="num">03</span><h3>Modern Minimalis</h3><p>Bersih, elegan, sedikit tapi bermakna.</p></div></a>
-      <a class="theme reveal" href="#"><img src="https://images.unsplash.com/photo-1772127822531-6a279b5aa968?w=700&q=75&fm=jpg" alt="Dekor taman"><div class="theme-info"><span class="num">04</span><h3>Garden</h3><p>Hijau segar, bunga, dan cahaya alami.</p></div></a>
+      <a class="theme reveal" href="#kontak" data-tema="Adat Batak"><img src="https://images.unsplash.com/photo-1687102626433-e0fa82d35ddf?w=700&q=75&fm=jpg" alt="Dekor kain merah dan karpet merah" loading="lazy"><div class="theme-info"><span class="num">01</span><h3>Adat Batak</h3><p>Merah, hitam, putih, dan sentuhan ulos.</p><span class="theme-cta">Konsultasikan tema ini →</span></div></a>
+      <a class="theme reveal" href="#kontak" data-tema="Rustic"><img src="https://images.unsplash.com/photo-1768594407490-3a7aeb0ec8cc?w=700&q=75&fm=jpg" alt="Dekor resepsi rustic dengan lampu gantung" loading="lazy"><div class="theme-info"><span class="num">02</span><h3>Rustic</h3><p>Kayu, bunga kering, nuansa hangat.</p><span class="theme-cta">Konsultasikan tema ini →</span></div></a>
+      <a class="theme reveal" href="#kontak" data-tema="Modern Minimalis"><img src="https://images.unsplash.com/photo-1783314860827-c64547042e15?w=700&q=75&fm=jpg" alt="Meja tamu bergaya modern" loading="lazy"><div class="theme-info"><span class="num">03</span><h3>Modern Minimalis</h3><p>Bersih, elegan, sedikit tapi bermakna.</p><span class="theme-cta">Konsultasikan tema ini →</span></div></a>
+      <a class="theme reveal" href="#kontak" data-tema="Garden"><img src="https://images.unsplash.com/photo-1772127822531-6a279b5aa968?w=700&q=75&fm=jpg" alt="Upacara di taman terbuka" loading="lazy"><div class="theme-info"><span class="num">04</span><h3>Garden</h3><p>Hijau segar, bunga, dan cahaya alami.</p><span class="theme-cta">Konsultasikan tema ini →</span></div></a>
     </div>
   </section>
 
   <!-- MOODBOARD -->
   <section id="moodboard" class="section section-dark">
-    <svg class="bg-gorga"><use href="#gorga"/></svg>
+    <svg class="bg-gorga" aria-hidden="true"><use href="#gorga"/></svg>
     <div class="section-head reveal">
       <p class="eyebrow center">Cuplikan Moodboard</p>
       <h2>Inspirasi yang <em>tersusun rapi</em></h2>
-      <p class="sub">Klik foto untuk melihat lebih dekat.</p>
+      <p class="sub">Ketuk foto untuk melihat lebih dekat.</p>
     </div>
     <div class="mood-grid">
-      <figure class="m1 reveal"><img src="https://images.unsplash.com/photo-1779308936221-89739e035a53?w=1000&q=75&fm=jpg" alt="Lorong bunga menuju pelaminan"><figcaption>Lorong Bunga</figcaption></figure>
-      <figure class="m2 reveal"><img src="https://images.unsplash.com/photo-1747041807605-87a31a4b41e0?w=700&q=75&fm=jpg" alt="Gerbang bunga di panggung"><figcaption>Gerbang Pelaminan</figcaption></figure>
-      <figure class="m3 reveal"><img src="https://images.unsplash.com/photo-1785672951683-dba4e3867b8a?w=700&q=75&fm=jpg" alt="Rangkaian bunga meja"><figcaption>Bunga Meja</figcaption></figure>
-      <figure class="m4 reveal"><img src="https://images.unsplash.com/photo-1781268520671-6b59d4c6d83b?w=700&q=75&fm=jpg" alt="Kain dan bunga putih"><figcaption>Detail Kain</figcaption></figure>
-      <figure class="m5 reveal"><img src="https://images.unsplash.com/photo-1716486149462-f88d81ade29e?w=1000&q=75&fm=jpg" alt="Bunga putih dan lampu gantung"><figcaption>Lighting</figcaption></figure>
-      <figure class="m6 reveal"><img src="https://images.unsplash.com/photo-1676734629381-ecad774073b7?w=700&q=75&fm=jpg" alt="Meja makan formal"><figcaption>Meja Tamu</figcaption></figure>
-      <figure class="m7 reveal"><img src="https://images.unsplash.com/photo-1712068534065-f56c36e21759?w=700&q=75&fm=jpg" alt="Dekor taman"><figcaption>Taman</figcaption></figure>
+      <button class="m1 reveal" type="button"><img src="https://images.unsplash.com/photo-1779308936221-89739e035a53?w=1000&q=75&fm=jpg" alt="Lorong bunga menuju pelaminan" loading="lazy"><span class="cap">Lorong Bunga</span></button>
+      <button class="m2 reveal" type="button"><img src="https://images.unsplash.com/photo-1747041807605-87a31a4b41e0?w=700&q=75&fm=jpg" alt="Gerbang bunga di panggung" loading="lazy"><span class="cap">Gerbang Pelaminan</span></button>
+      <button class="m3 reveal" type="button"><img src="https://images.unsplash.com/photo-1785672951683-dba4e3867b8a?w=700&q=75&fm=jpg" alt="Rangkaian bunga di meja tamu" loading="lazy"><span class="cap">Bunga Meja</span></button>
+      <button class="m4 reveal" type="button"><img src="https://images.unsplash.com/photo-1781268520671-6b59d4c6d83b?w=700&q=75&fm=jpg" alt="Kain dan bunga putih" loading="lazy"><span class="cap">Detail Kain</span></button>
+      <button class="m5 reveal" type="button"><img src="https://images.unsplash.com/photo-1716486149462-f88d81ade29e?w=1000&q=75&fm=jpg" alt="Bunga putih dan lampu gantung" loading="lazy"><span class="cap">Lighting</span></button>
+      <button class="m6 reveal" type="button"><img src="https://images.unsplash.com/photo-1676734629381-ecad774073b7?w=700&q=75&fm=jpg" alt="Meja makan formal dengan bunga" loading="lazy"><span class="cap">Meja Tamu</span></button>
+      <button class="m7 reveal" type="button"><img src="https://images.unsplash.com/photo-1712068534065-f56c36e21759?w=700&q=75&fm=jpg" alt="Dekor pernikahan di taman" loading="lazy"><span class="cap">Taman</span></button>
     </div>
-    <div class="center-btn reveal"><a href="#" class="btn">Buka Moodboard Lengkap</a></div>
   </section>
 
   <!-- CARA KERJA -->
@@ -130,71 +138,194 @@
       <p class="eyebrow center">Cara Kerja</p>
       <h2>Tiga langkah menuju <em>hari H</em></h2>
     </div>
-    <div class="steps">
-      <div class="step reveal"><span class="step-num">I</span><h3>Pilih Tema</h3><p>Jelajahi tema dekor dan temukan yang paling cocok dengan cerita kalian.</p></div>
-      <div class="step reveal"><span class="step-num">II</span><h3>Susun Moodboard</h3><p>Kumpulkan inspirasi warna, bunga, dan detail dalam satu papan.</p></div>
-      <div class="step reveal"><span class="step-num">III</span><h3>Konsultasi</h3><p>Diskusikan moodboard bersama kami, lalu kami wujudkan di hari H.</p></div>
-    </div>
+    <ol class="steps">
+      <li class="step reveal"><span class="step-num">1</span><h3>Pilih Tema</h3><p>Jelajahi tema dekor dan temukan yang paling cocok dengan cerita kalian.</p></li>
+      <li class="step reveal"><span class="step-num">2</span><h3>Susun Moodboard</h3><p>Kumpulkan inspirasi warna, bunga, dan detail dalam satu papan.</p></li>
+      <li class="step reveal"><span class="step-num">3</span><h3>Konsultasi</h3><p>Diskusikan moodboard bersama kami, lalu kami wujudkan di hari H.</p></li>
+    </ol>
   </section>
 
-  <!-- CTA / FOOTER -->
-  <footer id="kontak" class="footer">
-    <div class="footer-bg"></div>
-    <div class="footer-inner reveal">
-      <svg class="footer-gorga"><use href="#gorga"/></svg>
-      <h2>Siap merancang <em>hari bahagiamu?</em></h2>
-      <p>Ceritakan konsep impianmu, konsultasi pertama gratis.</p>
-      <a href="#" class="btn">Chat via WhatsApp</a>
-      <div class="footer-links">
-        <a href="#">Instagram</a>
-        <a href="#">WhatsApp</a>
-        <a href="#">Email</a>
+  <!-- KONTAK: form singkat yang langsung jadi pesan WhatsApp -->
+  <section id="kontak" class="contact">
+    <div class="contact-bg" aria-hidden="true"></div>
+    <div class="contact-inner">
+      <div class="contact-text reveal">
+        <svg class="contact-gorga" aria-hidden="true"><use href="#gorga"/></svg>
+        <h2>Siap merancang <em>hari bahagiamu?</em></h2>
+        <p>Isi sebentar, pesanmu langsung tersusun rapi di WhatsApp. Konsultasi pertama gratis, tanpa kewajiban apa pun.</p>
+        <ul class="assure">
+          <li>Dibalas di jam kerja</li>
+          <li>Bisa adat, modern, atau perpaduan</li>
+          <li>Moodboard dibantu sampai pas</li>
+        </ul>
       </div>
-      <p class="copy">&copy; 2026 Kak Yana Wedding Decor &middot; Foto: Unsplash</p>
+      <form class="inquiry reveal" id="inquiry" novalidate>
+        <div class="field">
+          <label for="f-nama">Nama kalian</label>
+          <input id="f-nama" name="nama" type="text" placeholder="cth. Rina &amp; Daniel" autocomplete="name" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-tanggal">Tanggal acara</label>
+            <input id="f-tanggal" name="tanggal" type="date">
+          </div>
+          <div class="field">
+            <label for="f-tamu">Perkiraan tamu</label>
+            <select id="f-tamu" name="tamu">
+              <option value="">Belum tahu</option>
+              <option>&lt; 200 orang</option>
+              <option>200–500 orang</option>
+              <option>500–1000 orang</option>
+              <option>&gt; 1000 orang</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">Tema yang diminati</span>
+          <div class="chips" role="group" aria-label="Tema yang diminati">
+            <label><input type="radio" name="tema" value="Adat Batak"><span>Adat Batak</span></label>
+            <label><input type="radio" name="tema" value="Rustic"><span>Rustic</span></label>
+            <label><input type="radio" name="tema" value="Modern Minimalis"><span>Modern</span></label>
+            <label><input type="radio" name="tema" value="Garden"><span>Garden</span></label>
+            <label><input type="radio" name="tema" value="Belum yakin" checked><span>Belum yakin</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-catatan">Cerita singkat <span class="opt">(opsional)</span></label>
+          <textarea id="f-catatan" name="catatan" rows="3" placeholder="cth. Pesta adat di gedung, suka warna merah marun"></textarea>
+        </div>
+        <p class="form-error" id="formError" role="alert"></p>
+        <button type="submit" class="btn btn-wa"><svg aria-hidden="true"><use href="#wa"/></svg>Kirim lewat WhatsApp</button>
+      </form>
     </div>
+  </section>
+  </main>
+
+  <footer class="footer">
+    <a href="#" class="brand"><svg class="brand-mark" aria-hidden="true"><use href="#gorga"/></svg><span class="brand-name">Kak Yana</span></a>
+    <div class="footer-links">
+      <a href="#">Instagram</a>
+      <a href="#" class="js-wa">WhatsApp</a>
+      <a href="#">Email</a>
+    </div>
+    <p class="copy">&copy; 2026 Kak Yana Wedding Decor &middot; Foto: Unsplash</p>
   </footer>
 
+  <!-- Tombol WhatsApp melayang -->
+  <a href="#kontak" class="wa-float" id="waFloat" aria-label="Konsultasi lewat WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg><span>Tanya kami</span></a>
+
   <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lb-close" aria-label="Tutup">&times;</button>
-    <img alt="">
-    <p class="lb-caption"></p>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto moodboard" hidden>
+    <button class="lb-btn lb-close" aria-label="Tutup">&times;</button>
+    <button class="lb-btn lb-prev" aria-label="Foto sebelumnya">&#8249;</button>
+    <figure><img alt=""><figcaption class="lb-caption"></figcaption></figure>
+    <button class="lb-btn lb-next" aria-label="Foto berikutnya">&#8250;</button>
   </div>
 
   <script>
-    // Menu berubah solid saat digulir
+    // ===== Ganti dengan nomor WhatsApp Kak Yana (format 62..., tanpa + atau spasi) =====
+    const WA_NUMBER = '';
+
+    // Menu: solid saat digulir + menu HP
     const nav = document.getElementById('nav');
-    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+    const waFloat = document.getElementById('waFloat');
+    const onScroll = () => {
+      const y = window.scrollY;
+      nav.classList.toggle('scrolled', y > 40);
+      waFloat.classList.toggle('show', y > window.innerHeight * 0.7);
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+
+    const toggle = document.getElementById('menuToggle');
+    const setMenu = (open) => {
+      nav.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open);
+      toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+      document.body.classList.toggle('lock', open);
+    };
+    toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+    document.querySelectorAll('#menu a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 
     // Animasi muncul saat digulir
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     document.querySelectorAll('.reveal').forEach((el, i) => {
-      el.style.transitionDelay = (i % 4) * 90 + 'ms';
+      el.style.transitionDelay = (i % 4) * 80 + 'ms';
       io.observe(el);
     });
 
-    // Lightbox moodboard
+    // Kartu tema -> otomatis pilih tema di form
+    document.querySelectorAll('.theme').forEach((card) => {
+      card.addEventListener('click', () => {
+        const r = document.querySelector(`.chips input[value="${card.dataset.tema}"]`);
+        if (r) r.checked = true;
+      });
+    });
+
+    // Lightbox dengan navigasi
+    const items = [...document.querySelectorAll('.mood-grid button')];
     const lb = document.getElementById('lightbox');
     const lbImg = lb.querySelector('img');
     const lbCap = lb.querySelector('.lb-caption');
-    document.querySelectorAll('.mood-grid figure').forEach((fig) => {
-      fig.addEventListener('click', () => {
-        const img = fig.querySelector('img');
-        lbImg.src = img.src.replace(/w=\d+/, 'w=1600');
-        lbImg.alt = img.alt;
-        lbCap.textContent = fig.querySelector('figcaption').textContent;
-        lb.classList.add('open');
-      });
+    let idx = 0, lastFocus = null;
+    const show = (i) => {
+      idx = (i + items.length) % items.length;
+      const img = items[idx].querySelector('img');
+      lbImg.src = img.src.replace(/w=\d+/, 'w=1600');
+      lbImg.alt = img.alt;
+      lbCap.textContent = `${items[idx].querySelector('.cap').textContent}  ·  ${idx + 1} / ${items.length}`;
+    };
+    const openLb = (i) => { lastFocus = document.activeElement; show(i); lb.hidden = false; requestAnimationFrame(() => lb.classList.add('open')); document.body.classList.add('lock'); lb.querySelector('.lb-close').focus(); };
+    const closeLb = () => { lb.classList.remove('open'); document.body.classList.remove('lock'); setTimeout(() => (lb.hidden = true), 300); lastFocus && lastFocus.focus(); };
+    items.forEach((b, i) => b.addEventListener('click', () => openLb(i)));
+    lb.querySelector('.lb-close').addEventListener('click', closeLb);
+    lb.querySelector('.lb-prev').addEventListener('click', () => show(idx - 1));
+    lb.querySelector('.lb-next').addEventListener('click', () => show(idx + 1));
+    lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', (e) => {
+      if (lb.hidden) { if (e.key === 'Escape') setMenu(false); return; }
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft') show(idx - 1);
+      if (e.key === 'ArrowRight') show(idx + 1);
     });
-    const closeLb = () => lb.classList.remove('open');
-    lb.addEventListener('click', (e) => { if (e.target !== lbImg) closeLb(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+    // geser (swipe) di HP
+    let sx = 0;
+    lb.addEventListener('touchstart', (e) => (sx = e.touches[0].clientX), { passive: true });
+    lb.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1)); });
+
+    // Form -> pesan WhatsApp
+    const form = document.getElementById('inquiry');
+    const err = document.getElementById('formError');
+    const openWa = (text) => {
+      if (!WA_NUMBER) {
+        err.textContent = 'Nomor WhatsApp belum dipasang. (Untuk pemilik situs: isi WA_NUMBER di index.html.)';
+        return;
+      }
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    };
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      err.textContent = '';
+      const d = new FormData(form);
+      const nama = (d.get('nama') || '').trim();
+      if (!nama) { err.textContent = 'Boleh tulis nama kalian dulu ya, supaya kami bisa menyapa dengan benar.'; form.nama.focus(); return; }
+      const tgl = d.get('tanggal') ? new Date(d.get('tanggal')).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : 'belum ditentukan';
+      const lines = [
+        `Horas, Kak Yana! Saya ${nama}, ingin konsultasi dekorasi pernikahan.`,
+        '',
+        `Tanggal acara: ${tgl}`,
+        `Perkiraan tamu: ${d.get('tamu') || 'belum tahu'}`,
+        `Tema: ${d.get('tema')}`,
+      ];
+      const cat = (d.get('catatan') || '').trim();
+      if (cat) lines.push(`Catatan: ${cat}`);
+      openWa(lines.join('\n'));
+    });
+    document.querySelectorAll('.js-wa').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); document.getElementById('kontak').scrollIntoView(); }));
   </script>
 </body>
 </html>
