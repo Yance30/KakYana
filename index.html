@@ -197,7 +197,7 @@
     <div class="section-head reveal">
       <p class="eyebrow center">Pilihan Tema</p>
       <h2>Mau gaya yang <em>mana, nih?</em></h2>
-      <p class="sub">Ketuk ♡ di tema yang kamu suka, nanti ikut terkirim di pesan konsultasi.</p>
+      <p class="sub">Ketuk kartu untuk melihat contoh dekornya. Tekan ♡ untuk menyimpan tema favorit.</p>
     </div>
     <div class="themes swipe" aria-label="Pilihan tema, geser untuk melihat lainnya">
       <div class="theme-wrap"><a class="theme" href="#kontak" data-tema="Adat Batak"><span class="badge">favorit ♡</span><img src="https://images.unsplash.com/photo-1687102626433-e0fa82d35ddf?w=700&q=75&fm=jpg" alt="Dekor kain merah dan karpet merah" loading="lazy"><div class="theme-info"><h3>Adat Batak</h3><p>Merah, putih, hitam, dan sentuhan ulos.</p></div></a><button class="love" type="button" data-tema="Adat Batak" aria-pressed="false" aria-label="Sukai tema Adat Batak"><svg aria-hidden="true"><use href="#heart"/></svg></button></div>
@@ -381,6 +381,29 @@
     <button class="lb-btn lb-next" aria-label="Foto berikutnya">&#8250;</button>
   </div>
 
+  <!-- Galeri contoh per tema (isi foto diatur di THEMES pada script di bawah) -->
+  <div class="tsheet" id="tsheet" role="dialog" aria-modal="true" aria-labelledby="tsTitle" hidden>
+    <div class="ts-panel" id="tsPanel">
+      <div class="ts-grip" id="tsGrip" aria-hidden="true"><span></span></div>
+      <button class="ts-close" id="tsClose" type="button" aria-label="Tutup galeri tema">&times;</button>
+      <div class="ts-head">
+        <p class="ts-kicker">Contoh tampilan tema</p>
+        <h3 id="tsTitle"></h3>
+        <p class="ts-mood" id="tsMood"></p>
+        <div class="ts-meta">
+          <div class="ts-palette" id="tsPalette" role="list" aria-label="Palet warna"></div>
+          <ul class="ts-tags" id="tsTags" aria-label="Unsur khas"></ul>
+        </div>
+      </div>
+      <div class="ts-grid" id="tsGrid"></div>
+      <p class="ts-note">Foto inspirasi. Hasil akhir dirancang sesuai tempat dan keinginan kalian ♡</p>
+      <div class="ts-actions">
+        <button class="btn" id="tsPick" type="button"><svg class="btn-heart" aria-hidden="true"><use href="#heart"/></svg>Pilih tema ini</button>
+        <a class="btn ts-wa" id="tsWa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Tanya Kak Yana</a>
+      </div>
+    </div>
+  </div>
+
   <script>
     // ===== Ganti dengan nomor WhatsApp Kak Yana (format 62..., tanpa + atau spasi) =====
     const WA_NUMBER = '6282125803343';
@@ -468,12 +491,116 @@
       if (t) burst(e.clientX, e.clientY);
     });
 
-    // Kartu tema -> otomatis pilih tema di form
+    // ===== Galeri contoh per tema =====
+    // Ganti "id" dengan foto asli Kak Yana nanti (boleh juga pakai alamat gambar lengkap di "src").
+    const U = (id, w) => `https://images.unsplash.com/${id}?w=${w}&q=75&fm=jpg`;
+    const THEMES = {
+      'Adat Batak': {
+        mood: 'Sakral, hangat, dan penuh makna. Warna merah, putih, dan hitam khas Batak berpadu dengan ulos dan gorga.',
+        palette: [['#b3202a', 'Merah'], ['#ffffff', 'Putih'], ['#1f1a1c', 'Hitam'], ['#d4a24c', 'Emas']],
+        tags: ['Ulos', 'Gorga', 'Pelaminan adat', 'Bunga merah', 'Kain merah'],
+        photos: [
+          ['photo-1786125493218-f9933f67a0f1', 'Pelaminan putih bunga merah'],
+          ['photo-1687102626433-e0fa82d35ddf', 'Gerbang kain merah'],
+          ['photo-1769230359769-fb28dfc915ed', 'Lorong lengkung bunga merah'],
+          ['photo-1795846029939-515662c9594f', 'Aula resepsi merah keemasan'],
+          ['photo-1600552685282-012fcfe6fc21', 'Bunga meja tamu'],
+          ['photo-1777120032378-89c95eae5dbe', 'Dinding mawar merah'],
+        ],
+      },
+      'Rustic': {
+        mood: 'Hangat dan membumi. Kayu, bunga kering, dan cahaya lampu kuning yang bikin suasana akrab.',
+        palette: [['#8b5e3c', 'Cokelat kayu'], ['#eadfca', 'Krem'], ['#a3a380', 'Sage'], ['#c08552', 'Terakota']],
+        tags: ['Kayu', 'Bunga kering', 'Pampas', 'Lampu gantung', 'Lilin'],
+        photos: [
+          ['photo-1768594407490-3a7aeb0ec8cc', 'Resepsi dengan lampu gantung'],
+          ['photo-1666617710768-425d2d9088f8', 'Meja panjang ala gudang kayu'],
+          ['photo-1770150138358-5b8db4066e03', 'Papan sambutan kayu'],
+          ['photo-1780337092897-af15834b774f', 'Meja kayu dan pampas'],
+          ['photo-1684243920725-956d93ff391a', 'Bunga liar di meja tamu'],
+          ['photo-1560494667-2fd47f82c9db', 'Pintu masuk berlampu'],
+        ],
+      },
+      'Modern Minimalis': {
+        mood: 'Bersih dan elegan. Sedikit unsur, tapi setiap detailnya terasa istimewa.',
+        palette: [['#ffffff', 'Putih'], ['#efe9e1', 'Broken white'], ['#c9b8a6', 'Beige'], ['#2f2a2b', 'Arang']],
+        tags: ['Putih bersih', 'Garis tegas', 'Lilin pilar', 'Bunga putih', 'Lengkung modern'],
+        photos: [
+          ['photo-1738225734899-30852be7e396', 'Lorong lengkung putih'],
+          ['photo-1762621175799-5fc1e336e84a', 'Pilar dan lilin putih'],
+          ['photo-1783314860827-c64547042e15', 'Meja tamu modern'],
+          ['photo-1660511057210-f7fba78d2741', 'Rangkaian bunga dan lilin'],
+          ['photo-1781888692542-11264ae48015', 'Meja suvenir'],
+          ['photo-1790067745129-50b5557683ed', 'Detail bunga sederhana'],
+        ],
+      },
+      'Garden': {
+        mood: 'Segar dan romantis di alam terbuka, dengan bunga, dedaunan, dan cahaya alami.',
+        palette: [['#7aa36b', 'Hijau daun'], ['#f4c6cf', 'Pink lembut'], ['#ffffff', 'Putih'], ['#f2d98a', 'Kuning pucat']],
+        tags: ['Outdoor', 'Bunga segar', 'Gazebo', 'Lampu taman', 'Cahaya alami'],
+        photos: [
+          ['photo-1772127822531-6a279b5aa968', 'Upacara di taman'],
+          ['photo-1737236119003-b9ff5b2b5c16', 'Gerbang kain di rumput'],
+          ['photo-1607861884586-c7cfaed16290', 'Lorong lampu malam'],
+          ['photo-1523438885200-e635ba2c371e', 'Gazebo penuh bunga'],
+          ['photo-1712068534065-f56c36e21759', 'Lorong bunga pink'],
+          ['photo-1727081203667-4792c134061a', 'Rangkaian bunga putih'],
+        ],
+      },
+    };
+
+    const sheet = document.getElementById('tsheet');
+    const panel = document.getElementById('tsPanel');
+    const tsGrid = document.getElementById('tsGrid');
+    let curTema = null, sheetFocus = null, tsList = [];
+    const openSheet = (tema) => {
+      const t = THEMES[tema];
+      if (!t) return false;
+      curTema = tema;
+      document.getElementById('tsTitle').textContent = tema;
+      document.getElementById('tsMood').textContent = t.mood;
+      document.getElementById('tsPalette').innerHTML = t.palette.map(([c, n]) => `<span role="listitem"><i style="background:${c}"></i>${n}</span>`).join('');
+      document.getElementById('tsTags').innerHTML = t.tags.map((x) => `<li>${x}</li>`).join('');
+      tsList = t.photos.map(([id, cap]) => ({ src: U(id, 1600), alt: cap, cap }));
+      tsGrid.innerHTML = t.photos.map(([id, cap], i) => `<button type="button" data-i="${i}"><img src="${U(id, 600)}" alt="${cap}" loading="lazy"><span>${cap}</span></button>`).join('');
+      document.getElementById('tsWa').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Horas, Kak Yana! Saya tertarik dengan tema ${tema}. Boleh minta info lebih lanjut? ♡`)}`;
+      sheetFocus = document.activeElement;
+      panel.scrollTop = 0; panel.style.transform = '';
+      sheet.hidden = false;
+      requestAnimationFrame(() => sheet.classList.add('open'));
+      document.body.classList.add('lock');
+      document.getElementById('tsClose').focus({ preventScroll: true });
+      return true;
+    };
+    const closeSheet = () => {
+      if (sheet.hidden) return;
+      sheet.classList.remove('open');
+      document.body.classList.remove('lock');
+      setTimeout(() => { sheet.hidden = true; panel.style.transform = ''; }, 350);
+      sheetFocus && sheetFocus.focus({ preventScroll: true });
+    };
     document.querySelectorAll('.theme').forEach((card) => {
-      card.addEventListener('click', () => {
-        const r = document.querySelector(`.chips input[value="${card.dataset.tema}"]`);
-        if (r) r.checked = true;
-      });
+      const info = card.querySelector('.theme-info');
+      if (info && THEMES[card.dataset.tema]) info.insertAdjacentHTML('beforeend', '<span class="see">Lihat contoh <b aria-hidden="true">→</b></span>');
+      card.addEventListener('click', (e) => { if (openSheet(card.dataset.tema)) e.preventDefault(); });
+    });
+    document.getElementById('tsClose').addEventListener('click', closeSheet);
+    sheet.addEventListener('click', (e) => { if (e.target === sheet) closeSheet(); });
+    tsGrid.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) openLb(tsList, +b.dataset.i); });
+    document.getElementById('tsPick').addEventListener('click', () => {
+      const r = document.querySelector(`.chips input[value="${curTema}"]`);
+      if (r) r.checked = true;
+      closeSheet();
+      setTimeout(() => document.getElementById('kontak').scrollIntoView({ behavior: 'smooth' }), 120);
+    });
+    // HP: geser panel ke bawah untuk menutup
+    let dy0 = null;
+    panel.addEventListener('touchstart', (e) => { dy0 = panel.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+    panel.addEventListener('touchmove', (e) => { if (dy0 === null) return; const d = e.touches[0].clientY - dy0; if (d > 0) panel.style.transform = `translateY(${d}px)`; }, { passive: true });
+    panel.addEventListener('touchend', (e) => {
+      if (dy0 === null) return;
+      const d = e.changedTouches[0].clientY - dy0; dy0 = null;
+      if (d > 110) closeSheet(); else panel.style.transform = '';
     });
 
     // Tema yang di-♡ (disimpan di browser, ikut terkirim di pesan WhatsApp)
@@ -516,27 +643,32 @@
     dateInput.addEventListener('input', updateCountdown);
 
     // Lightbox dengan navigasi
-    const items = [...document.querySelectorAll('.mood-grid button')];
+    const moodBtns = [...document.querySelectorAll('.mood-grid button')];
+    const moodList = moodBtns.map((b) => { const img = b.querySelector('img'); return { src: img.src.replace(/w=\d+/, 'w=1600'), alt: img.alt, cap: b.querySelector('.cap').textContent }; });
     const lb = document.getElementById('lightbox');
     const lbImg = lb.querySelector('img');
     const lbCap = lb.querySelector('.lb-caption');
-    let idx = 0, lastFocus = null;
+    let items = moodList, idx = 0, lastFocus = null;
     const show = (i) => {
       idx = (i + items.length) % items.length;
-      const img = items[idx].querySelector('img');
-      lbImg.src = img.src.replace(/w=\d+/, 'w=1600');
-      lbImg.alt = img.alt;
-      lbCap.textContent = `${items[idx].querySelector('.cap').textContent}  ·  ${idx + 1} / ${items.length}`;
+      lbImg.src = items[idx].src;
+      lbImg.alt = items[idx].alt;
+      lbCap.textContent = `${items[idx].cap}  ·  ${idx + 1} / ${items.length}`;
     };
-    const openLb = (i) => { lastFocus = document.activeElement; show(i); lb.hidden = false; requestAnimationFrame(() => lb.classList.add('open')); document.body.classList.add('lock'); lb.querySelector('.lb-close').focus(); };
-    const closeLb = () => { lb.classList.remove('open'); document.body.classList.remove('lock'); setTimeout(() => (lb.hidden = true), 300); lastFocus && lastFocus.focus(); };
-    items.forEach((b, i) => b.addEventListener('click', () => openLb(i)));
+    function openLb(list, i) { items = list; lastFocus = document.activeElement; show(i); lb.hidden = false; requestAnimationFrame(() => lb.classList.add('open')); document.body.classList.add('lock'); lb.querySelector('.lb-close').focus(); }
+    const closeLb = () => {
+      lb.classList.remove('open');
+      if (sheet.hidden) document.body.classList.remove('lock');
+      setTimeout(() => (lb.hidden = true), 300);
+      lastFocus && lastFocus.focus({ preventScroll: true });
+    };
+    moodBtns.forEach((b, i) => b.addEventListener('click', () => openLb(moodList, i)));
     lb.querySelector('.lb-close').addEventListener('click', closeLb);
     lb.querySelector('.lb-prev').addEventListener('click', () => show(idx - 1));
     lb.querySelector('.lb-next').addEventListener('click', () => show(idx + 1));
     lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
     document.addEventListener('keydown', (e) => {
-      if (lb.hidden) { if (e.key === 'Escape') setMenu(false); return; }
+      if (lb.hidden) { if (e.key === 'Escape') { if (!sheet.hidden) closeSheet(); else setMenu(false); } return; }
       if (e.key === 'Escape') closeLb();
       if (e.key === 'ArrowLeft') show(idx - 1);
       if (e.key === 'ArrowRight') show(idx + 1);
