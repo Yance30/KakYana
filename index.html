@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body id="top">
 
   <a href="#main" class="skip">Langsung ke konten</a>
   <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
@@ -108,7 +108,7 @@
   </svg>
 
   <header class="nav" id="nav">
-    <a href="#" class="brand" aria-label="Kak Yana Wedding Decor, ke atas"><svg class="brand-mark" aria-hidden="true"><use href="#gorga"/></svg><span class="brand-name">Kak Yana</span><span class="brand-sub">Wedding Decor</span></a>
+    <a href="#top" class="brand" aria-label="Kak Yana Wedding Decor, ke atas"><svg class="brand-mark" aria-hidden="true"><use href="#gorga"/></svg><span class="brand-name">Kak Yana</span><span class="brand-sub">Wedding Decor</span></a>
     <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <nav id="menu">
       <a href="#tentang">Adat Batak</a>
@@ -310,21 +310,22 @@
     <div class="ulos-strip" aria-hidden="true"></div>
     <svg class="footer-house" aria-hidden="true"><use href="#rumah-bolon"/></svg>
     <div class="footer-brand">
-      <a href="#" class="brand"><svg class="brand-mark" aria-hidden="true"><use href="#gorga"/></svg><span class="brand-name">Kak Yana</span></a>
+      <a href="#top" class="brand"><svg class="brand-mark" aria-hidden="true"><use href="#gorga"/></svg><span class="brand-name">Kak Yana</span></a>
       <p class="mauliate">Mauliate! <svg class="heart-ic" aria-hidden="true"><use href="#heart"/></svg></p>
     </div>
     <div class="footer-links">
-      <a href="#">Instagram</a>
-      <a href="#" class="js-wa">WhatsApp</a>
-      <a href="#">Email</a>
+      <a href="#tentang">Adat Batak</a>
+      <a href="#tema">Tema</a>
+      <a href="#kontak">Konsultasi</a>
+      <a href="https://wa.me/6285261688885?text=Horas%2C%20Kak%20Yana!%20Saya%20mau%20tanya%20soal%20dekorasi%20pernikahan%20%E2%99%A1" target="_blank" rel="noopener">WhatsApp</a>
     </div>
     <p class="copy">&copy; 2026 Kak Yana Wedding Decor &middot; Foto: Unsplash</p>
   </footer>
 
   <!-- Tombol melayang -->
   <div class="floaters">
-    <a href="#" class="to-top" id="toTop" aria-label="Kembali ke atas"><svg aria-hidden="true"><use href="#heart"/></svg><span>↑</span></a>
-    <a href="#kontak" class="wa-float" id="waFloat" aria-label="Konsultasi lewat WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg><span>Tanya kami</span></a>
+    <a href="#top" class="to-top" id="toTop" aria-label="Kembali ke atas"><svg aria-hidden="true"><use href="#heart"/></svg><span>↑</span></a>
+    <a href="https://wa.me/6285261688885?text=Horas%2C%20Kak%20Yana!%20Saya%20mau%20tanya%20soal%20dekorasi%20pernikahan%20%E2%99%A1" target="_blank" rel="noopener" class="wa-float" id="waFloat" aria-label="Konsultasi lewat WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg><span>Tanya kami</span></a>
   </div>
 
   <!-- Lightbox -->
@@ -353,6 +354,14 @@
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+
+    // Logo dan tombol ↑ : kembali ke paling atas
+    document.querySelectorAll('a[href="#top"]').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (typeof setMenu === 'function') setMenu(false);
+      window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      history.replaceState(null, '', location.pathname + location.search);
+    }));
 
     // Menu HP
     const toggle = document.getElementById('menuToggle');
@@ -535,7 +544,6 @@
       if (cat) lines.push(`Catatan: ${cat}`);
       openWa(lines.join('\n'), nama);
     });
-    document.querySelectorAll('.js-wa').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); document.getElementById('kontak').scrollIntoView(); }));
   </script>
 </body>
 </html>

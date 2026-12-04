@@ -445,6 +445,7 @@ em { font-style: italic; color: var(--pink); }
 .loved-note:empty { display: none; }
 
 /* Pesan terima kasih */
+[hidden] { display: none !important; }
 .thanks { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 1.2rem; background: rgba(90, 58, 76, .5); backdrop-filter: blur(6px); opacity: 0; transition: opacity .3s; }
 .thanks.open { opacity: 1; }
 .thanks-card { position: relative; width: min(400px, 100%); padding: 2.4rem 1.8rem 2rem; background: #fffaf4; border-radius: 30px; text-align: center; box-shadow: 0 10px 0 rgba(207, 86, 98, .2), 0 40px 80px -30px rgba(90, 58, 76, .6); overflow: hidden; transform: scale(.85) translateY(20px); transition: transform .5s var(--bounce); }
