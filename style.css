@@ -470,3 +470,45 @@ em { font-style: italic; color: var(--pink); }
 }
 .field-row { align-items: start; }
 .form-ribbon { z-index: 2; }
+
+/* =====================================================
+   Tanya Jawab (FAQ)
+   ===================================================== */
+.faq { background-color: var(--cream); background-image: var(--dots); background-size: 24px 24px; }
+.faq.lace::before { background: var(--cream); }
+.faq-wrap { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3.5rem; max-width: 1120px; margin: 0 auto; align-items: start; }
+.faq-head { position: sticky; top: 100px; }
+.faq-head .sub { margin-bottom: 1.6rem; }
+.faq-ask { position: relative; padding: 1.4rem 1.4rem 1.5rem; background: #fff; border-radius: 24px; border: 2px dashed var(--rose); box-shadow: 0 6px 0 var(--line); }
+.faq-couple { display: block; width: 120px; height: 104px; margin: -.4rem 0 .4rem; }
+.faq-ask p { color: var(--muted); font-size: .97rem; margin-bottom: 1rem; }
+.faq-ask strong { color: var(--plum); }
+.faq-btn { background: #25d366; box-shadow: 0 3px 0 #1a9e4b; }
+.faq-btn:hover { box-shadow: 0 5px 0 #1a9e4b; }
+.faq-btn svg { width: 18px; height: 18px; fill: currentColor; }
+.faq-list { display: grid; gap: .8rem; }
+.faq-list details { background: #fff; border-radius: 20px; border: 2px solid var(--line); box-shadow: 0 4px 0 var(--line); transition: border-color .3s, box-shadow .3s; }
+.faq-list details[open] { border-color: var(--rose); box-shadow: 0 6px 0 var(--rose); }
+.faq-list summary { position: relative; display: flex; align-items: center; gap: .8rem; padding: 1.1rem 3.4rem 1.1rem 1.2rem; font-weight: 800; color: var(--plum); font-size: 1.03rem; line-height: 1.35; cursor: pointer; list-style: none; border-radius: 18px; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::before { content: "♡"; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--blush); color: var(--pink); font-size: .95rem; transition: background .3s, color .3s; }
+.faq-list details[open] summary::before { content: "♥"; background: var(--pink); color: #fff; }
+.faq-list summary::after { content: ""; position: absolute; right: 1.3rem; top: 50%; width: 10px; height: 10px; margin-top: -7px; border-right: 2.5px solid var(--pink); border-bottom: 2.5px solid var(--pink); rotate: 45deg; transition: rotate .35s var(--bounce), margin .35s; }
+.faq-list details[open] summary::after { rotate: 225deg; margin-top: -2px; }
+.faq-list summary:hover { color: var(--pink-dark); }
+.faq-list summary:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+.faq-a { padding: 0 1.3rem 1.2rem calc(1.2rem + 30px + .8rem); }
+.faq-a p { color: var(--muted); line-height: 1.65; }
+.faq-list details[open] .faq-a { animation: faqIn .4s var(--ease); }
+@keyframes faqIn { from { opacity: 0; transform: translateY(-6px); } }
+
+@media (max-width: 860px) {
+  .faq-wrap { grid-template-columns: 1fr; gap: 1.8rem; }
+  .faq-head { position: static; text-align: center; }
+  .faq-ask { display: none; }
+  .faq-list { order: 2; }
+}
+@media (max-width: 640px) {
+  .faq-list summary { font-size: .98rem; padding: 1rem 3rem 1rem 1rem; }
+  .faq-a { padding: 0 1.1rem 1.1rem 1.1rem; }
+}
